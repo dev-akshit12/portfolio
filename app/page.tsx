@@ -67,7 +67,7 @@ const SKILL_GROUPS = [
   },
   {
     title: "Databases & Tools",
-    skills: ["MySQL", "PostgreSQL", "Git"],
+    skills: ["MySQL", "PostgreSQL", "Git", "Kubernetes"],
   },
   {
     title: "Cloud & Security",
@@ -403,8 +403,8 @@ export default function Home() {
               <div>
                 <h3>2021 - 2024</h3>
                 <p>
-                  Completed BCA and spent those years improving my skills in programming, web development,
-                  databases, and project-based learning.
+                  Completed my BCA from PDM University and spent those years improving my skills in
+                  programming, web development, databases, and project-based learning.
                 </p>
               </div>
             </article>
@@ -417,6 +417,17 @@ export default function Home() {
                   Currently working at Craw Cyber Security as a full-time Python Developer. I contribute to web
                   applications and security-focused products, and I also work as a Python Trainer, teaching core
                   Python, OOP, data structures, and full stack development in a practical way.
+                </p>
+              </div>
+            </article>
+
+            <article className="simple-timeline-item scroll-reveal-item" style={{ "--reveal-delay": "360ms" } as CSSProperties}>
+              <div className="simple-timeline-dot" />
+              <div>
+                <h3>2026 - 2028</h3>
+                <p>
+                  Pursuing MCA (Online) from Jamia Hamdard while continuing to grow in full stack
+                  development and practical software work.
                 </p>
               </div>
             </article>
