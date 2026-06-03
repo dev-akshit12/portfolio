@@ -75,8 +75,8 @@ const SKILL_GROUPS = [
   },
 ] as const;
 
-const RESUME_PREVIEW_SRC = "/resume.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH&page=1";
-const RESUME_MODAL_SRC = "/resume.pdf#navpanes=0";
+const RESUME_PREVIEW_SRC = "/Akshit_Kohli_Resume.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH&page=1";
+const RESUME_MODAL_SRC = "/Akshit_Kohli_Resume.pdf#navpanes=0";
 const CONTACT_FORM_ENDPOINT = "https://formsubmit.co/ajax/akshitkohli90@gmail.com";
 
 const SOCIAL_LINKS = [
@@ -332,7 +332,7 @@ export default function Home() {
             </span>
           </p>
 
-          <a className="simple-resume-btn simple-resume-btn-desktop" href="/resume.pdf" download>
+          <a className="simple-resume-btn simple-resume-btn-desktop" href="/Akshit_Kohli_Resume.pdf" download>
             Resume
           </a>
         </div>
@@ -362,7 +362,7 @@ export default function Home() {
           </div>
         </div>
 
-        <a className="simple-resume-btn simple-resume-btn-mobile" href="/resume.pdf" download>
+        <a className="simple-resume-btn simple-resume-btn-mobile" href="/Akshit_Kohli_Resume.pdf" download>
           Resume
         </a>
       </section>
