@@ -1,0 +1,61 @@
+.root {
+  padding: 0 var(--gutter) 28px;
+}
+
+.line {
+  color: var(--red);
+  font-size: clamp(3.4rem, 10.6vw, 13rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.058em;
+}
+
+.line span {
+  display: inline-block;
+}
+
+.button {
+  display: inline-block;
+  margin-top: clamp(28px, 3.4vw, 56px);
+  padding: 0.55em 1.5em;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(1.1rem, 1.55vw, 1.5rem);
+  letter-spacing: -0.015em;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--red);
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: clamp(80px, 11vw, 180px);
+  font-size: clamp(1rem, 1.3vw, 1.3rem);
+  letter-spacing: -0.015em;
+}
+
+/* Keeps the comma on the line of the link before it. */
+.link {
+  display: inline-block;
+  white-space: pre;
+}
+
+.end a {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+.end a:hover {
+  color: var(--red);
+}
+
+.top {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

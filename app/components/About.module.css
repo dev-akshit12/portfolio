@@ -1,0 +1,50 @@
+.root {
+  display: grid;
+  gap: 48px;
+  padding: clamp(88px, 10vw, 160px) var(--gutter) 0;
+}
+
+.photo {
+  width: min(240px, 60vw);
+}
+
+.photo img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.photo figcaption {
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+.history {
+  align-self: end;
+  font-size: clamp(1.1rem, 1.55vw, 1.5rem);
+  letter-spacing: -0.015em;
+}
+
+.history li {
+  display: grid;
+  gap: 2px 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.when,
+.where {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 768px) {
+  .history li {
+    grid-template-columns: 9rem 1.3fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .root {
+    grid-template-columns: 1fr 2fr;
+    gap: var(--column-gap);
+  }
+}

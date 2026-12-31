@@ -1,0 +1,103 @@
+.root {
+  padding: clamp(56px, 6vw, 110px) var(--gutter) var(--section-gap);
+}
+
+.build {
+  margin-top: clamp(56px, 7vw, 112px);
+}
+
+.caption {
+  display: grid;
+  gap: 20px var(--column-gap);
+  margin-top: 28px;
+  font-size: clamp(1.05rem, 1.55vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.caption h3 {
+  max-width: 12em;
+  font-size: clamp(1.6rem, 2.7vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.caption p {
+  max-width: 34em;
+  text-wrap: pretty;
+  color: var(--ink-soft);
+}
+
+.real {
+  width: min(320px, 100%);
+}
+
+.real img {
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.real figcaption {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+
+.real a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.real a:hover {
+  color: var(--red);
+}
+
+.work {
+  margin-top: var(--section-gap);
+}
+
+.work ul {
+  margin-top: clamp(48px, 6vw, 96px);
+}
+
+.work li {
+  display: grid;
+  gap: 8px var(--column-gap);
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+
+.work h3 {
+  font-size: clamp(1.6rem, 2.7vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.work p {
+  max-width: 34em;
+  text-wrap: pretty;
+  color: var(--ink-soft);
+  font-size: clamp(1.05rem, 1.55vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 1024px) {
+  .caption {
+    grid-template-columns: 1.1fr 1.1fr auto;
+  }
+
+  .real {
+    width: 270px;
+  }
+
+  .work li {
+    grid-template-columns: 1fr 2fr;
+  }
+}

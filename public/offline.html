@@ -6,11 +6,9 @@
     <title>Offline | Akshit</title>
     <style>
       :root {
-        --page-bg: #f7efb5;
-        --ink: #101a72;
-        --ink-soft: rgba(16, 26, 114, 0.82);
-        --card: rgba(255, 251, 221, 0.76);
-        --shadow: rgba(16, 26, 114, 0.1);
+        --page-bg: #8c0020;
+        --ink: #ffffff;
+        --ink-soft: rgba(255, 255, 255, 0.8);
       }
 
       * {
@@ -68,7 +66,7 @@
       .offline-network-indicator span {
         width: 0.18rem;
         border-radius: 999px;
-        background: rgba(170, 58, 58, 0.95);
+        background: rgba(255, 255, 255, 0.6);
         transition: background-color 160ms ease, opacity 160ms ease;
       }
 
@@ -92,7 +90,7 @@
       }
 
       .offline-network.is-online .offline-network-indicator span {
-        background: rgba(38, 148, 78, 0.98);
+        background: #ffffff;
       }
 
       .offline-back {
@@ -241,17 +239,17 @@
         const drawBackground = () => {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-          ctx.fillStyle = "#fbf6cc";
+          ctx.fillStyle = "#6d0018";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          ctx.strokeStyle = "rgba(16, 26, 114, 0.1)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
           ctx.setLineDash([4, 6]);
           ctx.beginPath();
           ctx.arc(canvas.width - 160, 84, 54, 0, Math.PI * 2);
           ctx.stroke();
           ctx.setLineDash([]);
 
-          ctx.fillStyle = "rgba(16, 26, 114, 0.22)";
+          ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
           stars.forEach((star) => {
             ctx.fillRect(star.x, star.y, star.size, star.size);
             star.x -= speed * 0.12;
@@ -260,7 +258,7 @@
             }
           });
 
-          ctx.strokeStyle = "rgba(16, 26, 114, 0.18)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(0, groundY + 0.5);
@@ -269,23 +267,23 @@
         };
 
         const drawPlayer = () => {
-          ctx.fillStyle = "#101a72";
+          ctx.fillStyle = "#ffffff";
           ctx.fillRect(player.x, player.y, player.width, player.height);
 
-          ctx.fillStyle = "#f7efb5";
+          ctx.fillStyle = "#6d0018";
           ctx.fillRect(player.x + 7, player.y + 7, 4, 4);
           ctx.fillRect(player.x + 19, player.y + 7, 4, 4);
         };
 
         const drawObstacles = () => {
-          ctx.fillStyle = "#d9bc2c";
+          ctx.fillStyle = "#a9a63a";
           obstacles.forEach((obstacle) => {
             ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
           });
         };
 
         const drawHud = () => {
-          ctx.fillStyle = "#101a72";
+          ctx.fillStyle = "#ffffff";
           ctx.font = "600 18px Segoe UI, sans-serif";
           ctx.fillText("Score: " + Math.floor(score), 20, 30);
           ctx.fillText("Best: " + bestScore, canvas.width - 120, 30);

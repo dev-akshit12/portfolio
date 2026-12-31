@@ -1,0 +1,585 @@
+/* The navy and teal of the real drawing game. */
+.stage {
+  --teal: #5eead4;
+  --panel: #171e3b;
+  --quiet: #a3adcf;
+  --ink: #1b2140;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #0d1226;
+  color: #fff;
+  letter-spacing: -0.012em;
+}
+
+.stage :focus-visible {
+  outline-color: var(--teal);
+}
+
+/* Only where the three columns stand side by side. */
+.heading {
+  display: none;
+}
+
+.side {
+  min-width: 0;
+}
+
+/* ===== Players ===== */
+.players {
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  gap: 6px;
+}
+
+.player {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 9px 4px 8px;
+  border-radius: 14px;
+  background: var(--panel);
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.3s;
+}
+
+.player.hasSolved {
+  background: #17504f;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.avatar img,
+.avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.avatar svg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.avatar circle,
+.hair {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.meera {
+  background: #f472b6;
+}
+
+.kabir {
+  background: #60a5fa;
+}
+
+.you {
+  background: #a3e635;
+}
+
+.meeraName {
+  color: #f9a8d4;
+}
+
+.kabirName {
+  color: #93c5fd;
+}
+
+.youName {
+  color: #bef264;
+}
+
+.akshitName {
+  color: var(--teal);
+}
+
+.role {
+  display: none;
+}
+
+.score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.gain {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: var(--teal);
+  color: #0d1226;
+  font-size: 0.8rem;
+  font-style: normal;
+  animation: gain 1.9s ease both;
+}
+
+@keyframes gain {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  18%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* ===== Word and paper ===== */
+.table {
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  margin-bottom: 8px;
+}
+
+.task {
+  color: var(--quiet);
+  font-size: clamp(0.98rem, 1.2vw, 1.2rem);
+}
+
+.word {
+  display: flex;
+  gap: 0.18em;
+  font-size: clamp(1.2rem, 1.6vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.word span {
+  display: block;
+  width: 0.78em;
+  height: 1.12em;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+  line-height: 1;
+  text-align: center;
+}
+
+.word b {
+  display: block;
+  color: var(--teal);
+  font-weight: inherit;
+  animation: letter 0.4s cubic-bezier(0.22, 0.8, 0.24, 1) calc(var(--at) * 45ms) both;
+}
+
+@keyframes letter {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+    transform: translateY(-0.5em);
+  }
+}
+
+.paper {
+  position: relative;
+  height: 236px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.paper svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.timer {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #14b8a6;
+  transform-origin: left;
+  transition: background-color 0.4s;
+}
+
+.timer.isLate {
+  background: #f59e0b;
+}
+
+/* The pen carries a name, the way other people's cursors do. */
+.pen {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.pen path {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pen rect {
+  fill: #0f766e;
+}
+
+.pen text {
+  fill: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.face {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.solid {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.nose {
+  fill: #fff;
+}
+
+.pad {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* ===== Under the paper ===== */
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  margin-top: 10px;
+}
+
+.pens,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pens button {
+  width: 27px;
+  height: 27px;
+  border: 3px solid #0d1226;
+  border-radius: 50%;
+  background: var(--pen);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+.pens button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2.5px #fff;
+}
+
+.action {
+  padding: 0.35em 13px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 9999px;
+  background: none;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.action:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* ===== Guesses ===== */
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.log {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 124px;
+  padding: 0 12px 4px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.3;
+  mask-image: linear-gradient(transparent, #000 34px);
+}
+
+/* Opens up from nothing, so the older lines are pushed along instead of jumping. */
+.log li {
+  display: grid;
+  flex: none;
+  animation: make-room 0.3s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+.log li > div {
+  min-height: 0;
+}
+
+.log p {
+  margin-top: 5px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+.log .note p {
+  color: var(--quiet);
+}
+
+.log .solved p {
+  background: #17504f;
+}
+
+.log .solved b {
+  color: var(--teal);
+  font-weight: 500;
+}
+
+@keyframes make-room {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+.answer {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px 10px;
+}
+
+.answer input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9999px;
+  background: #0d1226;
+  font-size: 1.05rem;
+  letter-spacing: inherit;
+  caret-color: var(--teal);
+}
+
+.answer input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.answer input:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 0;
+}
+
+.answer button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #0d1226;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.answer button:hover {
+  transform: scale(1.06);
+}
+
+.answer svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== Wider ===== */
+@media (min-width: 640px) {
+  .stage {
+    padding: 28px;
+    border-radius: 28px;
+  }
+
+  .paper {
+    height: clamp(300px, 46vw, 420px);
+  }
+
+  .pens {
+    gap: 9px;
+  }
+
+  .pens button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .action {
+    padding: 0.35em 18px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .stage {
+    grid-template-columns: 218px minmax(0, 1fr) clamp(270px, 21vw, 350px);
+    gap: clamp(16px, 1.6vw, 28px);
+    padding: clamp(28px, 3vw, 52px);
+  }
+
+  .paper {
+    height: clamp(330px, 29vw, 500px);
+  }
+
+  .heading {
+    display: block;
+    height: 34px;
+    margin-bottom: 8px;
+    color: var(--quiet);
+    font-size: clamp(0.98rem, 1.2vw, 1.2rem);
+    line-height: 34px;
+  }
+
+  .top {
+    height: 34px;
+    align-items: center;
+  }
+
+  /* The list keeps itself sorted: every player slides to the place their score earns. */
+  .players {
+    position: relative;
+    display: block;
+    height: calc(var(--count) * 70px);
+  }
+
+  .player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    height: 62px;
+    padding: 0 14px 0 11px;
+    text-align: left;
+    transform: translateY(calc(var(--rank) * 70px));
+    transition:
+      transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1),
+      background-color 0.3s;
+  }
+
+  .avatar {
+    flex: none;
+    width: 42px;
+    height: 42px;
+  }
+
+  .who {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .role {
+    display: block;
+    color: var(--quiet);
+    font-size: 0.88rem;
+  }
+
+  .score {
+    font-size: 1.15rem;
+  }
+
+  .score {
+    position: relative;
+  }
+
+  .gain {
+    top: -1.05em;
+    right: -6px;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 48px;
+  }
+
+  .chat {
+    flex: 1;
+  }
+
+  .log {
+    flex: 1;
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word b,
+  .log li,
+  .gain {
+    animation: none;
+  }
+
+  .player {
+    transition: none;
+  }
+
+  .timer {
+    display: none;
+  }
+}

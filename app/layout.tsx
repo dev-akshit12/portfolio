@@ -1,36 +1,54 @@
-import type { Metadata } from "next";
-import { Manrope, Space_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter_Tight } from "next/font/google";
 import type { ReactNode } from "react";
-import IdleRobotCursor from "./components/IdleRobotCursor";
 import ServiceWorkerRegistration from "./components/ServiceWorkerRegistration";
+import { GITHUB_URL, HERO_ROLE, LINKEDIN_URL, SITE_URL } from "./content";
 import "./globals.css";
 
-const manrope = Manrope({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  weight: ["400", "500"],
+  variable: "--font-inter-tight",
 });
 
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
-});
+const TITLE = "Akshit Kohli | Python Full Stack Developer";
+const DESCRIPTION =
+  "Akshit Kohli is a Python full stack developer in Delhi. He builds complete web apps with Django and Next.js.";
 
 export const metadata: Metadata = {
-  title: "Akshi Portfolio",
-  description: "Converted from React to Next.js with a gradient hero and typing effect.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  // The preview shown when the link is shared. Its image is opengraph-image.jpg in this folder.
+  openGraph: { type: "website", url: "/", siteName: "Akshit Kohli", title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image" },
 };
 
-type RootLayoutProps = {
-  children: ReactNode;
+/** Tells search engines who this page is about. */
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Akshit Kohli",
+  jobTitle: HERO_ROLE,
+  url: SITE_URL,
+  image: `${SITE_URL}/images/portfolio_pic.jpg`,
+  worksFor: { "@type": "Organization", name: "Craw Cyber Security" },
+  address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
+  sameAs: [GITHUB_URL, LINKEDIN_URL],
 };
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export const viewport: Viewport = {
+  themeColor: "#8c0020",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${spaceMono.variable}`}>
-      <body>
+    <html lang="en" className={interTight.variable} data-scroll-behavior="smooth">
+      {/* Browser extensions such as ColorZilla add attributes to the body before React starts. */}
+      <body suppressHydrationWarning>
         <ServiceWorkerRegistration />
-        <IdleRobotCursor />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
         {children}
       </body>
     </html>

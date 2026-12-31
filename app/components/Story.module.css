@@ -1,0 +1,62 @@
+.root {
+  position: relative;
+  display: grid;
+  gap: 17vh;
+  /* Starts while the greeting is leaving, and gives the last block room to reach the middle. */
+  margin-top: -9vh;
+  padding: 0 var(--gutter) 35vh;
+  /* The About link lands with the first block in the middle of the screen. */
+  scroll-margin-top: 30vh;
+}
+
+.block {
+  position: relative;
+  width: 47vw;
+  transform-origin: 42% 50%;
+}
+
+.lead {
+  max-width: 11.5em;
+  font-size: clamp(2.1rem, min(4.5vw, 8.8vh), 6.6rem);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.detail {
+  max-width: 24em;
+  margin-top: 0.9em;
+  color: #ffd3da;
+  font-size: clamp(1.1rem, min(1.6vw, 3.2vh), 2.1rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.word {
+  display: inline-block;
+  will-change: opacity, filter, transform;
+}
+
+/* He stands in the upper half here, so the words come and go below him. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .root {
+    gap: 13svh;
+    margin-top: 4svh;
+    padding-bottom: 19svh;
+    scroll-margin-top: 57svh;
+  }
+
+  .block {
+    width: 100%;
+  }
+
+  .lead {
+    font-size: clamp(1.9rem, 8.9vw, 4.4rem);
+  }
+
+  .detail {
+    font-size: clamp(1.05rem, 4.5vw, 1.9rem);
+  }
+}
